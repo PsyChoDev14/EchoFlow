@@ -1365,9 +1365,9 @@ fn spawn_auto_detect(cx: &App) {
 pub fn run() {
     init_logging();
 
-    // Second launch on Linux: signal the primary to toggle its window and exit.
+    // Second launch: signal the primary to toggle its window and exit.
     // Must run before worker/config side effects so menu re-clicks stay cheap.
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", windows))]
     match platform::single_instance::init() {
         Ok(true) => {}
         Ok(false) => return,
@@ -1431,7 +1431,7 @@ pub fn run() {
         spawn_auto_update(cx);
         setup_tray(cx);
         // Menu/second-launch IPC: hop toggle requests onto the main thread.
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", windows))]
         spawn_single_instance_poll(cx);
         // Hiding on Linux destroys the window (Wayland has no client-side
         // hide), and the default quit mode off macOS is LastWindowClosed -
@@ -1447,15 +1447,10 @@ pub fn run() {
         if let Err(err) = open_main_window(cx) {
             tracing::error!("failed to open main window: {err:#}");
         }
-        // Interactive Linux launch (no --hidden): show the UI. Windows keeps
-        // tray-only startup (window already open, held hidden).
-        #[cfg(not(windows))]
+        // Interactive launch (no --hidden): show the UI. Login autostart
+        // passes --hidden and stays tray-only. Without this, a Windows user
+        // opening the app saw nothing (tray icon often in the ^ overflow).
         let show_on_launch = !launch_hidden;
-        #[cfg(windows)]
-        let show_on_launch = {
-            let _ = launch_hidden;
-            false
-        };
         // ECHOFLOW_AUTOSHOW=1: show immediately (screenshot/dev loop).
         // Keeps focus so focus-loss auto-hide won't race the capture.
         if show_on_launch || std::env::var("ECHOFLOW_AUTOSHOW").is_ok() {
@@ -1499,7 +1494,7 @@ pub fn run() {
 }
 
 /// Drain single-instance IPC and toggle the main window on the GPUI thread.
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", windows))]
 fn spawn_single_instance_poll(cx: &mut App) {
     use platform::single_instance::ControlMsg;
 

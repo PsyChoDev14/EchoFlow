@@ -356,7 +356,7 @@ pub fn launch_installer_elevated(installer_path: &Path) -> Result<(), String> {
 pub fn install_update(
     download_path: &Path,
     expected_version: &str,
-    _relaunch_hidden: bool,
+    relaunch_hidden: bool,
     progress: &dyn Fn(UpdateProgress),
 ) -> Result<(), String> {
     ensure_newer(&get_current_version(), expected_version)?;
@@ -451,7 +451,15 @@ pub fn install_update(
 
     mark_update_restart();
 
-    Command::new(&target_exe)
+    // Hand the single-instance guard to the new process.
+    #[cfg(windows)]
+    crate::platform::single_instance::release();
+
+    let mut relaunch = Command::new(&target_exe);
+    if relaunch_hidden {
+        relaunch.arg("--hidden");
+    }
+    relaunch
         .spawn()
         .map_err(|e| format!("Failed to launch new version: {e}"))?;
 

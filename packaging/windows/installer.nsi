@@ -34,6 +34,10 @@ Unicode True
 !insertmacro MUI_LANGUAGE "English"
 
 Section "Install"
+  ; A running Echoflow (tray, login item, or the updater handing off) locks echoflow.exe.
+  nsExec::Exec 'taskkill /F /IM echoflow.exe'
+  Pop $0
+  Sleep 1000
   SetOutPath "$INSTDIR"
   File "..\..\target\release\echoflow.exe"
   File "..\..\assets\icons\icon.ico"
@@ -57,6 +61,10 @@ Section "Install"
 SectionEnd
 
 Section "Uninstall"
+  ; A running Echoflow (tray, login item, or the updater handing off) locks echoflow.exe.
+  nsExec::Exec 'taskkill /F /IM echoflow.exe'
+  Pop $0
+  Sleep 1000
   Delete "$INSTDIR\echoflow.exe"
   Delete "$INSTDIR\icon.ico"
   Delete "$INSTDIR\Uninstall.exe"

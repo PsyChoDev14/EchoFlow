@@ -26,7 +26,8 @@ fn current_exe() -> std::io::Result<std::path::PathBuf> {
 fn enable() -> std::io::Result<()> {
     use winreg::RegKey;
     use winreg::enums::HKEY_CURRENT_USER;
-    let command = format!("\"{}\"", current_exe()?.display());
+    // `--hidden`: login start stays tray-only; opening the app shows it.
+    let command = format!("\"{}\" --hidden", current_exe()?.display());
     let hkcu = RegKey::predef(HKEY_CURRENT_USER);
     let (run, _) = hkcu.create_subkey(r"Software\Microsoft\Windows\CurrentVersion\Run")?;
     run.set_value(APP_NAME, &command)

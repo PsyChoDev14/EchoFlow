@@ -4,6 +4,9 @@ pub mod shell;
 
 #[cfg(target_os = "linux")]
 pub mod single_instance;
+#[cfg(windows)]
+#[path = "single_instance_windows.rs"]
+pub mod single_instance;
 
 use serde::Serialize;
 

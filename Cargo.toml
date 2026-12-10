@@ -1,6 +1,6 @@
 [package]
 name = "echoflow"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2024"
 license = "GPL-3.0-or-later"
 description = "Cross-platform desktop tray app that mirrors Soundcore earbud settings (gaming mode, ANC, EQ) — fetch-only on connect, live single-setting controls from the tray. Windows, Linux & macOS."
@@ -53,6 +53,8 @@ windows = { version = "0.62", features = [
     "Devices_Radios",
     "Foundation",
     "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_Security",
     "Win32_Foundation",
     "Win32_Graphics_Dwm",
     "Win32_Graphics_Gdi",
