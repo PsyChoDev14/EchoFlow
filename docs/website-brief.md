@@ -48,7 +48,7 @@ Use this copy. Light edits for fit are fine; keep the meaning and the facts.
 - Subhead: *Switch noise cancelling, tune the EQ and check battery from your menu bar or system tray, without picking up your phone.*
 - Primary button: **Download for macOS** / **Download for Windows** / **Download for Linux**, depending on the detected OS (see section 7). Under it, small text: `v1.0.0 · Free · Other platforms` where "Other platforms" links to `/download`.
 - Secondary button (ghost style): **View on GitHub**.
-- Visual: the app window screenshot (`assets/screenshots/devices.png`) floating at a slight angle over a soft blue glow, with a fake menu bar strip above it to show where the app lives. Don't show the window full-screen; it's a small popover-style window (400 × 560 points).
+- Visual: the app window screenshot (`assets/screenshots/control.png`) floating at a slight angle over a soft blue glow, with a fake menu bar strip above it to show where the app lives. Don't show the window full-screen; it's a small popover-style window (400 × 560 points).
 
 ### 5.2 Three quick benefits (cards in a row; stack on mobile)
 
@@ -67,13 +67,14 @@ Use this copy. Light edits for fit are fine; keep the meaning and the facts.
 
 ### 5.4 Screenshots
 
-A horizontal gallery (snap scrolling on mobile) of the three screenshots with captions:
+A horizontal gallery (snap scrolling on mobile) of the four screenshots with captions:
 
+- `control.png` — "Noise cancelling, battery and sound settings, one click away."
 - `devices.png` — "All your Soundcore devices in one place."
 - `settings.png` — "Start at login, notifications and automatic updates."
 - `about.png` — "Free and open source."
 
-There's no screenshot of the main control screen (noise cancelling, EQ, battery) yet, because it needs connected headphones. Leave a clearly marked slot for `control.png` (same 800 × 1120 px size) as the first gallery item, and hide the slot if the file doesn't exist. Don't fake one.
+Use `control.png` as the hero image too: it's the screen people will use most.
 
 ### 5.5 Privacy
 
@@ -240,6 +241,7 @@ All in the repository. Use the raw URLs or copy them into the site.
 | Icon (vector) | `assets/icon.svg` | https://raw.githubusercontent.com/PsyChoDev14/EchoFlow/main/assets/icon.svg |
 | Icon 1024 px | `assets/icon-1024.png` | https://raw.githubusercontent.com/PsyChoDev14/EchoFlow/main/assets/icon-1024.png |
 | Icon sizes | `assets/icons/` | (32, 64, 128, 256 px and more) |
+| Screenshot: control | `assets/screenshots/control.png` | https://raw.githubusercontent.com/PsyChoDev14/EchoFlow/main/assets/screenshots/control.png |
 | Screenshot: devices | `assets/screenshots/devices.png` | https://raw.githubusercontent.com/PsyChoDev14/EchoFlow/main/assets/screenshots/devices.png |
 | Screenshot: settings | `assets/screenshots/settings.png` | https://raw.githubusercontent.com/PsyChoDev14/EchoFlow/main/assets/screenshots/settings.png |
 | Screenshot: about | `assets/screenshots/about.png` | https://raw.githubusercontent.com/PsyChoDev14/EchoFlow/main/assets/screenshots/about.png |

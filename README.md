@@ -23,9 +23,9 @@ Switch noise cancelling, tune the EQ and check battery from your menu bar or sys
 
 <br><br>
 
+<img src="assets/screenshots/control.png" width="260" alt="Noise cancelling, battery and sound controls">
 <img src="assets/screenshots/devices.png" width="260" alt="Your devices">
 <img src="assets/screenshots/settings.png" width="260" alt="Settings">
-<img src="assets/screenshots/about.png" width="260" alt="About">
 
 </div>
 
