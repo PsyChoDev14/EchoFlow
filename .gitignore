@@ -1,0 +1,28 @@
+/target
+**/target/
+.cotrex/
+.playwright-mcp/
+
+# Local run artifacts
+*.log
+shot.png
+stderr.log
+stdout.log
+gpui-run.log
+build-gpui.rs
+
+# Agent session instructions (local only)
+AGENTS.md
+
+test/
+
+.keys/
+*.agekey
+*-private-key.txt
+
+# Local helper scripts
+tools/
+
+config.toml
+
+opencode.json
